@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ezgi & Selman Nişan Davetiyesi</title>
+<meta name="claude:search" content="Ezgi ve Selman'in dijital nisan davetiyesi. Yesil kadife perdeye dokununca acilir; tarih, geri sayim, mekan, yol tarifi ve takvime ekle dugmeleri bulunur. Fildisi zemin uzerinde cicek ve mum suslemeli, tek sutunluk mobil davetiye sayfasi.">
+<meta name="description" content="20 Aralık 2026 Pazar, saat 19:00. Davetiyemizi açmak için dokunun.">
+<meta name="theme-color" content="#142a20">
+<!-- WhatsApp / sosyal medya bağlantı önizlemesi -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Nişan Davetiyesi">
+<meta property="og:title" content="Ezgi &amp; Selman | Nişan Davetiyesi">
+<meta property="og:description" content="20 Aralık 2026 Pazar, saat 19:00. Davetiyemizi açmak için dokunun.">
+<meta property="og:url" content="https://ezgi-selman-nisan.netlify.app/">
+<meta property="og:image" content="https://ezgi-selman-nisan.netlify.app/onizleme3.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/curtain.jpg">
+<link rel="preload" as="image" href="img/crest.png">
+<link rel="preload" as="image" href="img/hero.jpg">
+<style>
+/* Düzen fikri: yeşil kadife çift kapı arma mühürle açılır; ardında fildişi zemin üzerine elle boyanmış
+   perde, avize, beyaz çiçek ve mumlardan oluşan tek sütunluk bir sahne akar. */
+:root{
+  color-scheme: light;
+  --green:#1f3d2e;        /* kadife, başlıklar, düğmeler */
+  --green-deep:#142a20;   /* sayfa dışı zemin, koyu geçişler */
+  --sage:#566d50;         /* ikincil yeşil, etiketler */
+  --ivory:#f7f3ec;        /* davetiye kâğıdı */
+  --ink:#2c3a31;          /* metin */
+  --ink-soft:#56625a;     /* ikincil metin */
+  --silver:#9b9197;       /* gümüş-leylak çizgiler, "&" */
+  --line:rgba(31,61,46,.2);
+  --f-display:"Cormorant Garamond","Palatino Linotype",Palatino,Georgia,serif;
+  --f-names:"Cinzel","Trajan Pro","Cormorant Garamond",Georgia,serif;
+  --f-text:"Cormorant Garamond","Palatino Linotype",Palatino,Georgia,serif;
+  --u:min(1vw,4.8px);     /* 480px'lik sütuna göre ölçek birimi */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;-webkit-text-size-adjust:100%}
+html.locked,html.locked body{overflow:hidden}
+body{
+  margin:0;min-height:100%;background:var(--green-deep);color:var(--ink);
+  font-family:var(--f-text);font-size:19px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,p{margin:0}
+h1,h2{text-wrap:balance;font-weight:400}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+[hidden]{display:none !important}
+
+.label{font-family:var(--f-text);font-weight:600;font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--sage)}
+.amp{font-family:var(--f-text);font-style:normal;font-weight:500;letter-spacing:0}
+.rule{width:54px;height:1px;background:var(--silver);opacity:.8;border:0;margin:0}
+.blend{mix-blend-mode:multiply}
+
+.page{position:relative;max-width:480px;margin:0 auto;background:var(--ivory);overflow:hidden;box-shadow:0 0 90px rgba(0,0,0,.5)}
+section{position:relative;padding:64px 30px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px}
+h2{font-family:var(--f-display);font-size:40px;line-height:1.12;color:var(--green);letter-spacing:.01em}
+h2,.fullnames,.venue-title,.venue-name,.venue-time,.stepper output,.sig{font-weight:500}
+h2 em{font-style:italic}
+
+/* ================= Kadife kapılar ================= */
+.cover{position:fixed;inset:0;z-index:50;background:var(--green-deep);display:flex;justify-content:center;
+  transition:opacity 1s ease,visibility 0s linear 1s}
+.cover.gone{opacity:0;visibility:hidden;pointer-events:none}
+.doors{position:relative;width:min(100vw,480px);height:100%;overflow:hidden;display:block;padding:0;border:0;background:none;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;color:inherit;font:inherit}
+.door{position:absolute;top:0;bottom:0;width:50.2%;background:#12301f url(img/curtain.jpg) no-repeat;background-size:200% 100%;
+  transition:transform 2.3s cubic-bezier(.5,0,.2,1) .5s,filter 2.3s ease .5s;will-change:transform}
+.door-l{left:0;background-position:0 0;transform-origin:0 50%;box-shadow:inset -16px 0 26px -12px rgba(0,0,0,.65)}
+.door-r{right:0;background-position:100% 0;transform-origin:100% 50%;box-shadow:inset 16px 0 26px -12px rgba(0,0,0,.65)}
+.cover.open .door-l{transform:scaleX(.15);filter:brightness(.72)}
+.cover.open .door-r{transform:scaleX(.15);filter:brightness(.72)}
+/* kapı aralığından sızan ışık */
+.glow{position:absolute;inset:0;background:radial-gradient(60% 80% at 50% 50%,rgba(255,252,244,.95),rgba(255,252,244,0) 70%);opacity:0;pointer-events:none;
+  transition:opacity 1.2s ease .7s}
+.cover.open .glow{opacity:1;transition:opacity 1.1s ease .7s}
+.cover.fading .glow{opacity:0;transition:opacity 1s ease}
+
+.crest{position:absolute;left:50%;top:50%;width:66%;transform:translate(-50%,-50%);z-index:2;
+  filter:drop-shadow(0 14px 18px rgba(0,0,0,.5));
+  transition:transform .9s cubic-bezier(.3,0,.2,1),opacity .7s ease .15s,filter .9s ease}
+.crest img{width:100%;animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.mono{position:absolute;left:0;right:0;top:47.5%;transform:translateY(-50%);text-align:center;
+  font-family:var(--f-names);font-weight:500;font-size:calc(var(--u)*8.6);letter-spacing:.06em;line-height:1;color:#786d75;
+  text-shadow:0 1px 0 rgba(255,255,255,.9),0 -1px 0 rgba(90,80,88,.25)}
+.mono i{font-family:var(--f-text);font-style:normal;font-weight:500;font-size:.7em;margin:0 .18em;position:relative;top:-.08em}
+.cover.open .crest{transform:translate(-50%,-50%) scale(1.12);opacity:0;filter:drop-shadow(0 14px 18px rgba(0,0,0,0)) blur(5px)}
+.cover.open .crest img{animation:none}
+
+.cover-top,.cover-tap{position:absolute;left:0;right:0;z-index:2;text-align:center;color:#f6f2ee;
+  font-family:var(--f-text);font-weight:600;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.75);transition:opacity .5s ease}
+.cover-top{top:9%;font-size:14.5px;letter-spacing:.36em}
+.cover-top b{display:block;margin-top:14px;font-family:var(--f-names);font-weight:500;font-size:23px;letter-spacing:.18em;color:#f6f2ee}
+.cover-tap{bottom:9%;font-size:15px;letter-spacing:.3em;animation:tap 2.4s ease-in-out infinite}
+@keyframes tap{0%,100%{opacity:.7}50%{opacity:1}}
+.cover.open .cover-top,.cover.open .cover-tap{opacity:0;animation:none}
+
+/* yaprak taneleri ve müzik düğmesi */
+#petals{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none}
+.music{position:fixed;z-index:40;top:14px;right:max(14px,calc(50% - 226px));width:46px;height:46px;border-radius:50%;cursor:pointer;padding:0 0 14px;
+  border:1px solid var(--line);background:rgba(247,243,236,.92);display:flex;align-items:flex-end;justify-content:center;gap:3px;
+  box-shadow:0 4px 14px rgba(20,42,32,.18);-webkit-tap-highlight-color:transparent}
+.music i{display:block;width:3px;height:16px;border-radius:2px;background:var(--green);transform-origin:50% 100%;transform:scaleY(.25)}
+.music.on i{animation:eq 1s ease-in-out infinite}
+.music.on i:nth-child(2){animation-delay:.25s}
+.music.on i:nth-child(3){animation-delay:.5s}
+.music.on i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.music:not(.on)::after{content:"";position:absolute;left:10px;right:10px;top:50%;height:1px;background:var(--green);transform:rotate(-45deg)}
+
+/* ================= Açılış sahnesi ================= */
+.hero{padding:0;display:block;aspect-ratio:752/1344;overflow:hidden}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 40%}
+.chandelier{position:absolute;top:-1.5%;left:27%;width:46%;transform-origin:50% 0;animation:sway 7s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
+.hero-copy{position:absolute;top:35.5%;left:18%;right:18%;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*2.6)}
+.hero-copy .label{font-size:calc(var(--u)*3.5);font-weight:600;letter-spacing:.32em;color:var(--green)}
+.names{font-family:var(--f-names);font-weight:500;color:#17301f;font-size:calc(var(--u)*8.8);letter-spacing:.1em;line-height:1.14;
+  display:flex;flex-direction:column;align-items:center;margin-right:-.1em}
+.names .amp{font-family:var(--f-text);font-style:normal;font-weight:500;font-size:.72em;letter-spacing:0;color:var(--silver);line-height:1.15;margin-right:.1em}
+.hero-date{font-weight:600;font-size:calc(var(--u)*3.5);letter-spacing:.24em;text-transform:uppercase;color:var(--ink);font-variant-numeric:lining-nums}
+.hero-time{font-style:italic;font-size:calc(var(--u)*4.5);color:var(--ink);margin-top:calc(var(--u)*-1.4);font-variant-numeric:lining-nums}
+.hero-note{white-space:nowrap;font-weight:600;font-size:calc(var(--u)*3.2);letter-spacing:.15em;text-transform:uppercase;color:var(--green);padding-top:calc(var(--u)*2.2);border-top:1px solid var(--line);margin-top:calc(var(--u)*.6)}
+.discover{position:absolute;left:0;right:0;top:79%;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;
+  font-weight:600;font-size:calc(var(--u)*3.4);letter-spacing:.28em;text-transform:uppercase;color:var(--green)}
+.discover::after{content:"";width:8px;height:8px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(45deg)}50%{transform:translateY(5px) rotate(45deg)}}
+
+/* kapılar açılırken sahnenin girişi (yalnızca JS açıkken) */
+.js-anim .hero-art{transform:scale(1.14);filter:blur(3px);transition:transform 3s cubic-bezier(.2,.6,.2,1),filter 2.2s ease}
+.js-anim .chandelier{opacity:0;margin-top:-10%;transition:opacity 1.4s ease .5s,margin-top 1.8s cubic-bezier(.2,.7,.2,1) .5s}
+.js-anim .hero-copy>*,.js-anim .discover{opacity:0;transform:translateY(14px);filter:blur(4px);
+  transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s ease}
+.js-anim.opened .hero-art{transform:none;filter:none}
+.js-anim.opened .chandelier{opacity:1;margin-top:0}
+.js-anim.opened .hero-copy>*,.js-anim.opened .discover{opacity:1;transform:none;filter:none}
+.js-anim.opened .hero-copy>:nth-child(1){transition-delay:1.0s}
+.js-anim.opened .hero-copy>:nth-child(2){transition-delay:1.25s}
+.js-anim.opened .hero-copy>:nth-child(3){transition-delay:1.6s}
+.js-anim.opened .hero-copy>:nth-child(4){transition-delay:1.8s}
+.js-anim.opened .hero-copy>:nth-child(5){transition-delay:1.95s}
+.js-anim.opened .hero-copy>:nth-child(6){transition-delay:2.15s}
+.js-anim.opened .discover{transition-delay:2.5s}
+
+/* ================= Geri sayım ================= */
+.count{padding-top:76px;padding-bottom:40px;gap:16px}
+.sprig{position:absolute;width:36%;pointer-events:none}
+.sprig-a{left:-13%;top:-64px;transform:rotate(118deg)}
+.sprig-b{right:-14%;bottom:-6px;transform:rotate(-62deg)}
+.count .sub{font-weight:600;font-size:13.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);margin-top:-8px;font-variant-numeric:lining-nums}
+.timer{display:flex;justify-content:center;margin-top:10px}
+.unit{display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px 7px;min-width:66px}
+.unit+.unit{border-left:1px solid var(--line)}
+.unit b{font-family:var(--f-display);font-weight:500;font-size:40px;line-height:1;color:var(--green);font-variant-numeric:lining-nums tabular-nums}
+.unit span{font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.count-msg{font-style:italic;font-size:22px;color:var(--green)}
+
+.band{padding:0;display:block}
+.band img{width:100%}
+.band.garland{aspect-ratio:1000/300;overflow:hidden}
+.band.garland img{height:100%;object-fit:cover}
+.band.vines{aspect-ratio:1000/400;overflow:hidden;margin-bottom:-34px}
+.band.vines img{height:100%;object-fit:cover;object-position:50% 0}
+
+/* ================= Davet metni ================= */
+.invite{padding-top:44px;gap:18px}
+.rings{width:46%;margin-bottom:-6px}
+.with{font-style:italic;font-size:20px;color:var(--ink-soft)}
+.fullnames{font-family:var(--f-display);font-size:37px;line-height:1.25;color:var(--green)}
+.fullnames span{display:block;font-family:var(--f-text);font-style:italic;font-size:.74em;color:var(--silver)}
+.invite .text{max-width:29ch;font-size:21px;line-height:1.6;font-style:italic}
+.families{display:grid;grid-template-columns:1fr 1px 1fr;gap:10px;width:100%;align-items:center;margin-top:8px}
+.families .v{background:var(--line);height:58px}
+.family{display:flex;flex-direction:column;gap:6px;align-items:center}
+.family .label{font-size:12px;letter-spacing:.1em}
+.family strong{font-weight:500;font-size:19px;line-height:1.25}
+
+/* ================= Mekân kartı ================= */
+.venue{padding:0;display:block}
+.venue-art{position:relative;aspect-ratio:880/1168;background:#2a4a35 url(img/card.jpg) center/cover no-repeat}
+.venue-title{position:absolute;left:36%;right:21%;top:28.5%;text-align:right;font-family:var(--f-display);font-style:italic;font-size:calc(var(--u)*6.6);line-height:1.1;color:var(--green)}
+.venue-copy{position:absolute;left:13%;right:14%;top:39%;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.7)}
+.venue-copy .label{font-size:calc(var(--u)*3.1);letter-spacing:.2em}
+.venue-name{font-family:var(--f-display);font-size:calc(var(--u)*7);line-height:1.1;color:var(--green)}
+.venue-copy .rule{margin:calc(var(--u)*.8) 0}
+.venue-when{font-style:italic;font-size:calc(var(--u)*4.7);line-height:1.2;font-variant-numeric:lining-nums}
+.venue-time{font-family:var(--f-display);font-size:calc(var(--u)*6);line-height:1.1;color:var(--green);font-variant-numeric:lining-nums}
+.venue-info{padding-top:36px;padding-bottom:20px;gap:16px}
+.addr{font-size:18.5px;color:var(--ink-soft);max-width:30ch;font-style:normal}
+
+.btns{display:flex;flex-direction:column;gap:12px;width:100%;max-width:310px;margin-top:6px}
+.btn{display:block;width:100%;padding:16px 18px;cursor:pointer;border-radius:2px;
+  font-family:var(--f-text);font-size:14.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;text-align:center;
+  border:1px solid var(--green);background:var(--green);color:var(--ivory);
+  box-shadow:inset 0 0 0 3px var(--green),inset 0 0 0 4px rgba(247,243,236,.45);
+  transition:background .25s,color .25s,transform .15s}
+.btn.ghost{background:transparent;color:var(--green);box-shadow:inset 0 0 0 3px var(--ivory),inset 0 0 0 4px var(--line)}
+.btn:hover{background:var(--green-deep);color:var(--ivory)}
+.btn:active{transform:scale(.985)}
+
+/* ================= Takvim ================= */
+.when{padding-top:40px;padding-bottom:30px;gap:18px}
+.cal{width:100%;max-width:330px;display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;font-variant-numeric:lining-nums tabular-nums}
+.cal .dow{font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--sage);padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.cal .d{height:38px;display:grid;place-items:center;font-size:19px;color:var(--ink-soft)}
+.cal .d.on{position:relative;color:var(--ivory);font-weight:600;z-index:0}
+.cal .d.on::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:26px;height:26px;background:var(--green);transform:translate(-50%,-38%) rotate(45deg);border-radius:3px 0 0 0}
+.cal .d.on::after{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:52px;height:26px;margin:-22px 0 0 -26px;
+  background:radial-gradient(circle at 25% 50%,var(--green) 0 13px,transparent 13.5px),radial-gradient(circle at 75% 50%,var(--green) 0 13px,transparent 13.5px)}
+.facts{display:grid;grid-template-columns:1fr 1px 1fr;gap:18px;width:100%;align-items:center;margin-top:6px}
+.facts .v{background:var(--line);height:54px}
+.fact{display:flex;flex-direction:column;gap:6px;align-items:center}
+.fact b{font-family:var(--f-display);font-weight:600;font-size:23px;color:var(--green);font-variant-numeric:lining-nums}
+.fact small{font-size:17px;font-style:italic;color:var(--ink-soft)}
+
+/* ================= LCV ================= */
+.rsvp{gap:18px;padding-top:30px}
+.rsvp-text{max-width:28ch;font-size:20px}
+.stepper{display:flex;flex-direction:column;align-items:center;gap:10px}
+.stepper-row{display:flex;align-items:center;gap:18px}
+.stepper button{width:42px;height:42px;border-radius:50%;cursor:pointer;padding:0;border:1px solid var(--line);background:transparent;color:var(--green);
+  font-family:var(--f-text);font-size:26px;line-height:1}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper output{font-family:var(--f-display);font-size:38px;min-width:2ch;font-variant-numeric:lining-nums tabular-nums;color:var(--green)}
+.rsvp-hint{font-size:16.5px;font-style:italic;color:var(--ink-soft);max-width:30ch}
+
+/* ================= Not ve kapanış ================= */
+.note{padding-top:44px;padding-bottom:0;gap:14px}
+.note-box{border:1px solid var(--line);padding:22px 22px;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;
+  box-shadow:inset 0 0 0 5px var(--ivory),inset 0 0 0 6px var(--line)}
+.note-box p:not(.label){max-width:26ch;font-size:21px;font-style:italic}
+.note-box strong{font-style:normal;font-weight:600;color:var(--green);letter-spacing:.02em}
+.end{padding:54px 30px 0;gap:14px}
+.end p.wish{font-style:italic;font-size:21px;max-width:26ch}
+.sig{font-family:var(--f-display);font-style:italic;font-size:46px;line-height:1.15;color:var(--green)}
+.end-art{width:calc(100% + 60px);max-width:none;margin:10px -30px 0}
+
+/* ================= Kaydırınca beliren öğeler (yalnızca JS açıkken) ================= */
+.js-anim .rv{opacity:0;transform:translateY(22px);filter:blur(5px);
+  transition:opacity 1.1s ease var(--d,0s),transform 1.1s cubic-bezier(.2,.7,.2,1) var(--d,0s),filter 1.1s ease var(--d,0s)}
+.js-anim .rv.in{opacity:1;transform:none;filter:none}
+.js-anim .rv-wipe{clip-path:inset(0 50% 0 50%);transition:clip-path 1.6s cubic-bezier(.6,0,.2,1)}
+.js-anim .rv-wipe.in{clip-path:inset(0 0 0 0)}
+.js-anim .rv-drop{clip-path:inset(0 0 100% 0);transition:clip-path 1.8s cubic-bezier(.5,0,.2,1)}
+.js-anim .rv-drop.in{clip-path:inset(0 0 0 0)}
+.js-anim .rv-zoom{opacity:0;transform:scale(1.06);transition:opacity 1.4s ease,transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.js-anim .rv-zoom.in{opacity:1;transform:none}
+
+@media (min-width:520px){
+  body{padding:36px 0}
+  .page{border-radius:4px}
+}
+@media (max-width:350px){
+  .unit b{font-size:32px !important}
+  section{padding-left:20px;padding-right:20px}
+  .unit{min-width:62px;padding:2px 9px}
+  .unit b{font-size:28px}
+  .end-art{width:calc(100% + 40px);margin-left:-20px;margin-right:-20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition-duration:.01ms !important;transition-delay:0s !important}
+}
+</style>
+</head>
+<body>
+
+<!-- Kadife perde -->
+<div class="cover" id="cover">
+  <button class="doors" id="openBtn" type="button" aria-label="Davetiyeyi aç">
+    <span class="glow"></span>
+    <span class="door door-l"></span>
+    <span class="door door-r"></span>
+    <span class="cover-top">Nişan Davetiyesi<b>EZGİ <span class="amp">&amp;</span> SELMAN</b></span>
+    <span class="crest">
+      <img src="img/crest.png" alt="" width="560" height="560">
+      <span class="mono">E<i>&amp;</i>S</span>
+    </span>
+    <span class="cover-tap">Açmak için dokunun</span>
+  </button>
+</div>
+
+<button class="music" id="musicBtn" type="button" aria-pressed="false" aria-label="Müziği aç" hidden><i></i><i></i><i></i><i></i></button>
+
+<main class="page" id="page">
+
+  <section class="hero">
+    <img class="hero-art blend" src="img/hero.jpg" alt="" width="752" height="1344">
+    <img class="chandelier" src="img/chandelier.png" alt="" width="460" height="611">
+    <div class="hero-copy">
+      <p class="label">Nişanlanıyoruz</p>
+      <h1 class="names"><span>EZGİ</span><span class="amp">&amp;</span><span>SELMAN</span></h1>
+      <hr class="rule">
+      <p class="hero-date">20 Aralık 2026</p>
+      <p class="hero-time">Pazar akşamı, 19:00</p>
+    </div>
+    <a class="discover" href="#geri-sayim">Aşağı kaydırın</a>
+  </section>
+
+  <section class="count" id="geri-sayim">
+    <img class="sprig sprig-a" src="img/sprig.png" alt="" width="440" height="440" loading="lazy">
+    <img class="sprig sprig-b" src="img/sprig.png" alt="" width="440" height="440" loading="lazy">
+    <h2 class="rv" id="countTitle">Geri Sayım</h2>
+    <p class="sub rv" id="countSub" style="--d:.1s">20 Aralık 2026'ya kadar</p>
+    <div class="timer rv" id="timer" role="timer" aria-live="off" style="--d:.2s">
+      <div class="unit"><b id="cd-d">--</b><span>Gün</span></div>
+      <div class="unit"><b id="cd-h">--</b><span>Saat</span></div>
+      <div class="unit"><b id="cd-m">--</b><span>Dakika</span></div>
+      <div class="unit"><b id="cd-s">--</b><span>Saniye</span></div>
+    </div>
+    <p class="count-msg" id="countMsg" hidden></p>
+  </section>
+
+  <section class="band garland"><img class="blend rv-wipe" src="img/garland.jpg" alt="" width="1000" height="429" loading="lazy"></section>
+
+  <section class="invite">
+    <img class="rings rv" src="img/rings.png" alt="" width="440" height="440" loading="lazy">
+    <p class="with rv">Sevgiyle ve heyecanla</p>
+    <p class="fullnames rv" style="--d:.1s">Ezgi <span>ve</span> Selman</p>
+    <p class="text rv" style="--d:.2s">Hikâyemizin en güzel sayfasını birlikte açıyoruz. Yüzüklerimizi takacağımız bu özel akşamda, nişan törenimizde sizleri de aramızda görmeyi çok isteriz.</p>
+    <hr class="rule rv">
+    <div class="families rv">
+      <div class="family">
+        <span class="label">Ezgi'nin ailesi</span>
+        <strong>Fatma &amp; Bayraktar<br>Açıcı</strong>
+      </div>
+      <div class="v" aria-hidden="true"></div>
+      <div class="family">
+        <span class="label">Selman'ın ailesi</span>
+        <strong>Mizgin &amp; Servet<br>Güzel</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="venue">
+    <div class="venue-art rv-zoom">
+      <h2 class="venue-title">Nişan Töreni</h2>
+      <div class="venue-copy">
+        <p class="venue-name">333 Florya Bahçe</p>
+        <p class="label">Davet ve Organizasyon</p>
+        <hr class="rule">
+        <p class="venue-when">20 Aralık 2026, Pazar</p>
+        <p class="venue-time">19:00 – 23:00</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="venue-info">
+    <p class="label rv">Adres</p>
+    <address class="addr rv" id="addr">Şenlikköy Mahallesi, Yeşilköy Cd. Çatal Sk., Flyinn AVM (açık otopark yanı), 34153 Bakırköy / İstanbul</address>
+    <div class="btns rv">
+      <a class="btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/ivLy8LRz3whHQ4oF7">Yol tarifi al</a>
+      <a class="btn ghost" id="calBtn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Ezgi+%26+Selman+Ni%C5%9Fan+T%C3%B6reni&amp;dates=20261220T160000Z/20261220T200000Z&amp;ctz=Europe/Istanbul&amp;details=Ezgi+A%C3%A7%C4%B1c%C4%B1+ve+Selman+G%C3%BCzel%27in+ni%C5%9Fan+t%C3%B6reni.&amp;location=333+Florya+Bah%C3%A7e+Davet+ve+Organizasyon%2C+%C5%9Eenlikk%C3%B6y+Mah.+Ye%C5%9Filk%C3%B6y+Cd.+%C3%87atal+Sk.+Flyinn+AVM%2C+34153+Bak%C4%B1rk%C3%B6y%2F%C4%B0stanbul">Takvime ekle</a>
+      <button class="btn ghost" type="button" id="copyBtn">Adresi kopyala</button>
+    </div>
+  </section>
+
+  <section class="band vines"><img class="blend rv-drop" src="img/vines.jpg" alt="" width="1000" height="560" loading="lazy"></section>
+
+  <section class="when">
+    <p class="label rv">Tarihi not edin</p>
+    <h2 class="rv" style="--d:.1s">Aralık <em>2026</em></h2>
+    <div class="cal rv" id="cal" aria-label="Aralık 2026 takvimi, 20 Aralık Pazar işaretli" style="--d:.2s"></div>
+    <div class="facts rv">
+      <div class="fact"><span class="label">Tarih</span><b>20 Aralık 2026</b><small>Pazar</small></div>
+      <div class="v" aria-hidden="true"></div>
+      <div class="fact"><span class="label">Saat</span><b>19:00 – 23:00</b><small>Akşam</small></div>
+    </div>
+  </section>
+
+  <section class="end">
+
+    <p class="label rv" style="--d:.1s">Sevgiyle</p>
+    <p class="sig rv" style="--d:.2s">Ezgi <span class="amp">&amp;</span> Selman</p>
+    <img class="end-art blend rv-zoom" src="img/footer.jpg" alt="" width="1000" height="560" loading="lazy">
+  </section>
+
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, cover=document.getElementById('cover'), btn=document.getElementById('openBtn');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ================= Müzik: tarayıcıda üretilen müzik kutusu valsi ================= */
+  var Music=(function(){
+    var AC=window.AudioContext||window.webkitAudioContext, ctx=null, out=null, bus=null, timer=null;
+    var wanted=false, nextBar=0, bar=0, BEAT=.54, BAR=BEAT*3;
+    /* [bas, [eşlik, eşlik], [ezgi 1., 2., 3. vuruş]] — MIDI nota numaraları, Re majör */
+    var S=[
+      [50,[66,69],[78,81,86]],[59,[62,66],[83,0,78]],[55,[62,67],[79,83,86]],[57,[61,64],[85,0,81]],
+      [50,[66,69],[78,81,90]],[54,[61,66],[88,85,81]],[55,[62,67],[83,86,79]],[57,[61,64],[81,0,76]],
+      [59,[62,66],[86,83,78]],[55,[62,67],[79,83,88]],[50,[66,69],[86,81,78]],[57,[61,64],[76,81,85]],
+      [55,[62,67],[83,79,86]],[54,[62,69],[81,78,74]],[57,[64,67],[79,76,73]],[50,[66,69],[74,78,81]]
+    ];
+    function hz(m){return 440*Math.pow(2,(m-69)/12);}
+    function note(m,t,vol,dur){
+      var o=ctx.createOscillator(), h=ctx.createOscillator(), g=ctx.createGain(), hg=ctx.createGain();
+      o.type='sine'; o.frequency.value=hz(m);
+      h.type='sine'; h.frequency.value=hz(m)*3; hg.gain.value=.11;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.linearRampToValueAtTime(vol,t+.008);
+      g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      o.connect(g); h.connect(hg); hg.connect(g); g.connect(bus);
+      o.start(t); h.start(t); o.stop(t+dur+.05); h.stop(t+dur+.05);
+    }
+    function schedule(b,t){
+      note(b[0],t,.13,BAR*1.1);
+      note(b[1][0],t+BEAT,.05,BEAT*1.6);
+      note(b[1][1],t+BEAT*2,.05,BEAT*1.6);
+      for(var i=0;i<3;i++){ if(b[2][i]) note(b[2][i],t+BEAT*i,.17,b[2][i+1]===0?BEAT*3:BEAT*2.2); }
+    }
+    function pump(){
+      if(!ctx||ctx.state!=='running') return;
+      if(nextBar<ctx.currentTime) nextBar=ctx.currentTime+.08;
+      while(nextBar<ctx.currentTime+1.3){ schedule(S[bar],nextBar); nextBar+=BAR; bar=(bar+1)%S.length; }
+    }
+    function init(){
+      if(ctx||!AC) return;
+      ctx=new AC();
+      out=ctx.createGain(); out.gain.value=0; out.connect(ctx.destination);
+      bus=ctx.createGain(); bus.gain.value=1; bus.connect(out);
+      var d=ctx.createDelay(1), fb=ctx.createGain(), wet=ctx.createGain();
+      d.delayTime.value=.36; fb.gain.value=.32; wet.gain.value=.28;
+      bus.connect(d); d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(out);
+    }
+    function run(){
+      if(!ctx) return;
+      var p=ctx.resume(); if(p&&p.catch) p.catch(function(){});
+      out.gain.cancelScheduledValues(ctx.currentTime);
+      out.gain.setTargetAtTime(.85,ctx.currentTime,.25);
+      clearInterval(timer); timer=setInterval(pump,250); setTimeout(pump,60);
+    }
+    function halt(){
+      if(!ctx) return;
+      clearInterval(timer);
+      out.gain.cancelScheduledValues(ctx.currentTime);
+      out.gain.setTargetAtTime(0,ctx.currentTime,.08);
+      setTimeout(function(){ if(!wanted||document.hidden){ var p=ctx.suspend(); if(p&&p.catch) p.catch(function(){}); } },350);
+    }
+    document.addEventListener('visibilitychange',function(){
+      if(!wanted) return;
+      if(document.hidden) halt(); else run();
+    });
+    return {
+      ok:!!AC,
+      on:function(){ try{ init(); wanted=true; run(); return !!ctx; }catch(e){ return false; } },
+      off:function(){ wanted=false; try{ halt(); }catch(e){} }
+    };
+  })();
+
+  var musicBtn=document.getElementById('musicBtn');
+  /* Klasörde "muzik.mp3" varsa o çalınır; yoksa yukarıdaki müzik kutusu valsi çalar. */
+  var track=null, MUSIC_START=15.9, started=false; /* MUSIC_START: parçanın ana temasının başladığı saniye */
+  try{
+    fetch('muzik.mp3',{method:'HEAD'}).then(function(r){
+      var t=(r.headers.get('content-type')||'').toLowerCase();
+      if(r.ok&&t.indexOf('audio')>-1){ track=new Audio('muzik.mp3'); track.loop=false; track.preload='metadata'; track.volume=.85;
+        track.addEventListener('timeupdate',function(){ musicBtn.setAttribute('data-sn',Math.floor(track.currentTime)); });
+        var jumped=false;
+        function jump(){ if(jumped) return; try{ if(track.currentTime<MUSIC_START-1){ track.currentTime=MUSIC_START; } jumped=track.currentTime>=MUSIC_START-1; }catch(e){} }
+        track.addEventListener('loadedmetadata',jump); track.addEventListener('playing',jump);
+        track.addEventListener('ended',function(){ try{ track.currentTime=MUSIC_START; }catch(e){} var p=track.play(); if(p&&p.catch) p.catch(function(){}); }); }
+    }).catch(function(){});
+  }catch(e){}
+  document.addEventListener('visibilitychange',function(){
+    if(!track||!musicBtn.classList.contains('on')) return;
+    if(document.hidden) track.pause(); else { var p=track.play(); if(p&&p.catch) p.catch(function(){}); }
+  });
+  function setMusic(on){
+    musicBtn.setAttribute('data-kaynak',track?'dosya':'melodi');
+    if(track){
+      if(on){
+        if(!started){
+          started=true;
+          try{ if(track.currentTime<MUSIC_START-.5) track.currentTime=MUSIC_START; }catch(e){}
+          track.volume=0; var v=0, fade=setInterval(function(){ v+=.05; track.volume=Math.min(.85,v); if(v>=.85) clearInterval(fade); },70);
+        }
+        var p=track.play(); if(p&&p.catch) p.catch(function(err){ if(err&&err.name==='NotAllowedError') setMusic(false); });
+      } else track.pause();
+    }
+    else if(on) on=Music.on(); else Music.off();
+    musicBtn.classList.toggle('on',on);
+    musicBtn.setAttribute('aria-pressed',on?'true':'false');
+    musicBtn.setAttribute('aria-label',on?'Müziği kapat':'Müziği aç');
+  }
+  musicBtn.addEventListener('click',function(){ setMusic(!musicBtn.classList.contains('on')); });
+
+  /* ================= Süzülen beyaz yapraklar ================= */
+  function petals(){
+    if(reduce) return;
+    var c=document.createElement('canvas'); c.id='petals'; document.body.appendChild(c);
+    var g=c.getContext('2d'), dpr=Math.min(window.devicePixelRatio||1,2), W=window.innerWidth, H=window.innerHeight;
+    c.width=W*dpr; c.height=H*dpr; g.setTransform(dpr,0,0,dpr,0,0);
+    var x0=Math.max(0,(W-480)/2), span=Math.min(W,480), P=[], n=30;
+    for(var i=0;i<n;i++) P.push({x:x0+Math.random()*span,y:-Math.random()*H*1.1-20,v:.7+Math.random()*1.1,s:7+Math.random()*8,
+      a:Math.random()*6.28,w:.012+Math.random()*.02,r:Math.random()*6.28,rs:(Math.random()-.5)*.03,f:Math.random()*6.28});
+    var t0=performance.now(), LIFE=11000;
+    (function frame(now){
+      var t=now-t0, fade=t>LIFE-2500?Math.max(0,(LIFE-t)/2500):1;
+      g.clearRect(0,0,W,H);
+      for(var i=0;i<P.length;i++){
+        var p=P[i]; p.y+=p.v; p.a+=p.w; p.x+=Math.sin(p.a)*.7; p.r+=p.rs; p.f+=.03;
+        var sq=.45+.4*Math.abs(Math.sin(p.f));
+        g.save(); g.translate(p.x,p.y); g.rotate(p.r); g.scale(1,sq);
+        g.globalAlpha=fade*.92;
+        g.shadowColor='rgba(60,70,50,.22)'; g.shadowBlur=6; g.shadowOffsetY=2;
+        g.fillStyle='#fffdf8';
+        g.beginPath(); g.moveTo(0,-p.s*.55); g.bezierCurveTo(p.s*.62,-p.s*.5,p.s*.5,p.s*.5,0,p.s*.6); g.bezierCurveTo(-p.s*.5,p.s*.5,-p.s*.62,-p.s*.5,0,-p.s*.55); g.fill();
+        g.restore();
+      }
+      if(t<LIFE) requestAnimationFrame(frame); else c.remove();
+    })(t0);
+  }
+
+  /* ================= Kapıları aç ================= */
+  root.classList.add('locked');
+  var canAnim=('IntersectionObserver' in window)&&!reduce;
+  if(canAnim) root.classList.add('js-anim');
+  function startReveal(){
+    if(!canAnim) return;
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.rv,.rv-wipe,.rv-drop,.rv-zoom').forEach(function(el){ io.observe(el); });
+  }
+  var opened=false;
+  btn.addEventListener('click',function(){
+    if(opened) return; opened=true;
+    cover.classList.add('open');
+    if(Music.ok){ musicBtn.hidden=false; setMusic(true); }
+    if(reduce){ cover.classList.add('gone'); root.classList.remove('locked'); return; }
+    setTimeout(function(){ root.classList.add('opened'); },1000);
+    setTimeout(function(){ cover.classList.add('fading'); petals(); },2500);
+    setTimeout(function(){
+      cover.classList.add('gone');
+      root.classList.remove('locked');
+      window.scrollTo(0,0);
+      startReveal();
+    },3350);
+  });
+  document.querySelector('.discover').addEventListener('click',function(e){
+    e.preventDefault();
+    document.getElementById('geri-sayim').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  });
+
+  /* ================= Geri sayım (İstanbul saati, UTC+3) ================= */
+  var START=new Date('2026-12-20T19:00:00+03:00').getTime();
+  var END=new Date('2026-12-20T23:00:00+03:00').getTime();
+  var ids=['cd-d','cd-h','cd-m','cd-s'].map(function(i){return document.getElementById(i);});
+  var timer=document.getElementById('timer'), msg=document.getElementById('countMsg'), title=document.getElementById('countTitle'), sub=document.getElementById('countSub');
+  function pad(n){return n<10?'0'+n:''+n;}
+  function tick(){
+    var now=Date.now(), diff=START-now;
+    if(diff<=0){
+      timer.hidden=true; sub.hidden=true; msg.hidden=false;
+      if(now<END){ title.textContent='Beklenen akşam geldi'; msg.textContent='Şu an birlikte kutluyoruz.'; }
+      else { title.textContent='Nişanlandık'; msg.textContent='Bu güzel akşamı bizimle paylaştığınız için teşekkür ederiz.'; }
+      return false;
+    }
+    var s=Math.floor(diff/1000);
+    ids[0].textContent=Math.floor(s/86400);
+    ids[1].textContent=pad(Math.floor(s%86400/3600));
+    ids[2].textContent=pad(Math.floor(s%3600/60));
+    ids[3].textContent=pad(s%60);
+    return true;
+  }
+  if(tick()){ var iv=setInterval(function(){ if(!tick()) clearInterval(iv); },1000); }
+
+  /* ================= Aralık 2026 takvimi (hafta Pazartesi başlar) ================= */
+  var cal=document.getElementById('cal'), html='';
+  ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].forEach(function(d){ html+='<div class="dow">'+d+'</div>'; });
+  var first=(new Date(2026,11,1).getDay()+6)%7;
+  for(var i=0;i<first;i++) html+='<div class="d"></div>';
+  for(var d=1;d<=31;d++) html+='<div class="d'+(d===20?' on':'')+'">'+d+'</div>';
+  cal.innerHTML=html;
+
+  /* ================= Takvime ekle: Apple cihazlarda Takvim uygulamasini acan dosya ================= */
+  var calBtn=document.getElementById('calBtn'), ua=navigator.userAgent||'';
+  var framed=false; try{ framed=window.top!==window.self; }catch(e){ framed=true; }
+  if(!framed&&(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&!/Chrome|Firefox|Edg/.test(ua)))){ calBtn.href='nisan.ics'; calBtn.removeAttribute('target'); }
+
+  /* ================= Adresi kopyala ================= */
+  var copyBtn=document.getElementById('copyBtn');
+  copyBtn.addEventListener('click',function(){
+    var text='333 Florya Bahçe Davet ve Organizasyon, '+document.getElementById('addr').textContent;
+    function done(ok){
+      copyBtn.textContent=ok?'Adres kopyalandı':'Kopyalanamadı';
+      setTimeout(function(){ copyBtn.textContent='Adresi kopyala'; },2200);
+    }
+    try{ navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(false);}); }
+    catch(e){ done(false); }
+  });
+
+})();
+</script>
+</body>
+</html>
